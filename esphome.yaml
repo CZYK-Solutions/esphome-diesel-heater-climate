@@ -1,0 +1,47 @@
+substitutions:
+  name: diesel-heater-climate
+  friendly_name: Diesel Heater Climate
+  mac_address: "AA:BB:CC:DD:EE:FF"
+  sensor: heater_room_temperature
+
+packages:
+  diesel-heater-ble:
+    url: https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble
+    files: [esphome.yaml]
+    ref: feat/diesel
+    refresh: 1s
+  climate: !include
+    file: common/climate.yaml
+    vars:
+      sensor: ${sensor}
+
+script:
+  - id: !extend run_heat_control
+    then:
+      - lambda: |-
+          if (id(heater_thermostat).mode != climate::CLIMATE_MODE_HEAT) {
+            return;
+          }
+
+          if (id(heater_thermostat).action != climate::CLIMATE_ACTION_HEATING) {
+            return;
+          }
+
+          id(algorithm_vevor).execute();
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+ota:
+wifi:
+captive_portal:
