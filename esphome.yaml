@@ -8,8 +8,6 @@ packages:
   diesel-heater-ble:
     url: https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble
     files: [esphome.yaml]
-    ref: feat/diesel
-    refresh: 1s
   climate: !include
     file: common/climate.yaml
     vars:
