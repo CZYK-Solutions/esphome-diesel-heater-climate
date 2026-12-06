@@ -5,8 +5,6 @@ on:
     branches:
       - release/*
   pull_request:
-    paths:
-      - '**/*.yaml'
 jobs:
   validate-esphome-config:
     name: Validate ESPHome Config
