@@ -42,6 +42,8 @@ logger:
 api:
 ota:
 wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
 captive_portal:
 ```
 
