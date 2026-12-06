@@ -65,6 +65,20 @@ The thermostat passes its target temperature to the heater, and the heater regul
 in its Temperature mode. This is the setpoint controller of
 [heater-control](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md).
 
+```mermaid
+flowchart LR
+  ha["Home Assistant<br/>climate card"] <-->|API| th
+  subgraph esp["ESP32 next to the heater"]
+    sensor["Room sensor<br/>yours, or the heater's"] --> th["Thermostat<br/>heater-control"]
+    th -->|"set temperature °C"| drv["Vevor driver<br/>vevor-diesel-heater-ble"]
+  end
+  drv -->|"BLE: on, off, mode, target"| heater(["Vevor diesel heater"])
+  heater -->|"BLE: room and burner temperature,<br/>level, error"| drv
+```
+
+The thermostat keeps running on the ESP, so the heater holds the target without Home
+Assistant or wifi.
+
 ### Your own room sensor
 
 By default the thermostat reads the heater's own room sensor. To regulate on your own sensor,
