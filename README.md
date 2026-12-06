@@ -81,6 +81,11 @@ A power controller can take over from the heater's own regulation: it extends
 `run_heat_control` and calls `heater_set_power` with a percentage. See
 [Two kinds of controller](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md#two-kinds-of-controller).
 
+## Related
+
+- [Heater control: one layer for any heater](https://solutions.czyk.nl/projects/heater-control/): how this package, the
+  driver and the generic thermostat fit together, on CZYK. Solutions.
+
 ## DISCLAIMER
 
 > [!CAUTION]
