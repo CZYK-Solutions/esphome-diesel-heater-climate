@@ -1,0 +1,37 @@
+substitutions:
+  name: diesel-heater-climate
+  friendly_name: Diesel Heater Climate
+  mac_address: "AA:BB:CC:DD:EE:FF"
+  # Id of the room sensor the thermostat regulates on. Default: the heater's own.
+  sensor: heater_room_temperature
+
+packages:
+  # The driver: talks to the heater over BLE.
+  diesel-heater-ble:
+    url: https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble
+    files: [esphome.yaml]
+  # The generic thermostat. It passes the target temperature to the heater,
+  # which then regulates itself (Temperature mode).
+  thermostat:
+    url: https://github.com/CZYK-Solutions/heater-control
+    files: [esphome/thermostat.yaml]
+    ref: main
+  overrides: !include common/diesel-heater-ble_overrides.yaml
+  vevor: !include common/vevor.yaml
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+api:
+ota:
+wifi:
+captive_portal:
