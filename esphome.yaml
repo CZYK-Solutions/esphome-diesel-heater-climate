@@ -2,44 +2,22 @@ substitutions:
   name: diesel-heater-climate
   friendly_name: Diesel Heater Climate
   mac_address: "AA:BB:CC:DD:EE:FF"
+  # Id of the room sensor the thermostat regulates on. Default: the heater's own.
   sensor: heater_room_temperature
 
 packages:
+  # The driver: talks to the heater over BLE.
   diesel-heater-ble:
     url: https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble
     files: [esphome.yaml]
-  climate: !include
-    file: common/climate.yaml
-    vars:
-      sensor: ${sensor}
-
-globals:
-  # Set to false (e.g. via !extend) when another package drives the heater
-  # through run_heat_control, so the built-in Vevor temperature algorithm does
-  # not also push every target change to the heater as a Temperature-mode
-  # setpoint.
-  - id: vevor_algorithm_enabled
-    type: bool
-    restore_value: no
-    initial_value: 'true'
-
-script:
-  - id: !extend run_heat_control
-    then:
-      - lambda: |-
-          if (!id(vevor_algorithm_enabled)) {
-            return;
-          }
-
-          if (id(heater_thermostat).mode != climate::CLIMATE_MODE_HEAT) {
-            return;
-          }
-
-          if (id(heater_thermostat).action != climate::CLIMATE_ACTION_HEATING) {
-            return;
-          }
-
-          id(algorithm_vevor).execute();
+  # The generic thermostat. It passes the target temperature to the heater,
+  # which then regulates itself (Temperature mode).
+  thermostat:
+    url: https://github.com/CZYK-Solutions/heater-control
+    files: [esphome/thermostat.yaml]
+    ref: main
+  overrides: !include common/diesel-heater-ble_overrides.yaml
+  vevor: !include common/vevor.yaml
 
 esphome:
   name: ${name}

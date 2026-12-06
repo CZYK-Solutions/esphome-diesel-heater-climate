@@ -1,6 +1,16 @@
 # Diesel Heater Climate – ESPHome Package
 
-This repository contains an ESPHome bridge package that adds a climate card and thermostat logic on top of the Vevor BLE heater package.
+A thermostat for a Vevor diesel heater, on an ESP32 next to the heater. You get a climate
+card in Home Assistant; the ESP keeps the heater on target when Home Assistant or wifi is
+down.
+
+This package is an implementation. It puts two building blocks together:
+
+| Layer | Repository | What it does |
+| --- | --- | --- |
+| thermostat | [heater-control](https://github.com/CZYK-Solutions/heater-control) | the generic thermostat and the contract every heater driver meets |
+| driver | [esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble) | talks to the Vevor heater over BLE |
+| this package | | joins the two and hides the driver entities the thermostat replaces |
 
 ## Hardware overview
 
@@ -47,9 +57,27 @@ A climate card has been added to control the heater’s target temperature and m
 
 Diesel flow and consumption are included by default via the Vevor 8kW BLE package profile.
 
-### Default Algorithm
+### How it regulates
 
-The default `algorithm_vevor` script maps the thermostat target temperature directly to the heater target temperature.
+The thermostat passes its target temperature to the heater, and the heater regulates itself
+in its Temperature mode. This is the setpoint controller of
+[heater-control](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md).
+
+### Your own room sensor
+
+By default the thermostat reads the heater's own room sensor. To regulate on your own sensor,
+set its id; the heater's sensor stays the fallback.
+
+```yaml
+substitutions:
+  sensor: my_room_temperature
+```
+
+### Your own controller
+
+A power controller can take over from the heater's own regulation: it extends
+`run_heat_control` and calls `heater_set_power` with a percentage. See
+[Two kinds of controller](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md#two-kinds-of-controller).
 
 ## DISCLAIMER
 

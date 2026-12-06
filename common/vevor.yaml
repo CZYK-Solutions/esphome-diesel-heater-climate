@@ -1,0 +1,12 @@
+# Glue between the generic thermostat (heater-control) and the Vevor BLE
+# driver. Everything that knows the Vevor lives here and in the driver.
+
+sensor:
+  # The heater's own room sensor is the thermostat's fallback. It stays
+  # available in Home Assistant, disabled by default.
+  - id: !extend heater_fallback_temperature
+    lambda: |-
+      return id(heater_room_temperature).state;
+  - id: !extend heater_room_temperature
+    internal: !remove
+    disabled_by_default: true
