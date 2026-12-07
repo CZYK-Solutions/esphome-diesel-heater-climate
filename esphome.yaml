@@ -10,12 +10,15 @@ packages:
   diesel-heater-ble:
     url: https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble
     files: [esphome.yaml]
+    # Fetch at most an hour old, so a driver fix arrives the same day.
+    refresh: 1h
   # The generic thermostat. It passes the target temperature to the heater,
   # which then regulates itself (Temperature mode).
   thermostat:
     url: https://github.com/CZYK-Solutions/heater-control
     files: [esphome/thermostat.yaml]
     ref: main
+    refresh: 1h
   overrides: !include common/diesel-heater-ble_overrides.yaml
   vevor: !include common/vevor.yaml
   diesel: !include common/diesel.yaml
