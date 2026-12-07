@@ -19,7 +19,17 @@ This package is an implementation. It puts two building blocks together:
 
 ## Getting started
 
-Start by reading the documentation inside the [esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble) package.
+You need an ESP32 with Bluetooth, Home Assistant with ESPHome, and about an hour.
+
+1. Close the Vevor app on your phone: the heater takes one BLE connection at a time.
+2. Find the MAC address of the heater's BLE module, for example with the nRF Connect app.
+3. In ESPHome, create a new device and replace its YAML with the example below. Fill in the
+   MAC address and your wifi.
+4. Flash once over USB; after that, updates go over the air.
+5. Home Assistant finds the device. Add it, and the climate card and the sensors appear.
+
+The driver's README has the details on the BLE side:
+[esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble).
 
 ## Add the package to your ESPHome config
 
@@ -47,22 +57,41 @@ wifi:
 captive_portal:
 ```
 
+The package sets the board to `esp32-s3-devkitc-1` (an M5Stack AtomS3). For another ESP32,
+set your own board in your config:
+
+```yaml
+esp32:
+  board: esp32dev
+```
+
 Flash the device once, then use OTA for future updates. It should connect to your heater and start reporting in Home Assistant automatically.
 
 ## What the package includes
 
 ### Climate Card
 
-A climate card has been added to control the heater’s target temperature and mode (off, auto, manual). The Power mode has been disabled since you should now only use the climate card to control the heater.
+A climate card to control the heater: off or heat, and the target temperature. The driver's own controls (power switch, mode, target power) are hidden, since the climate card now controls the heater.
 
 ### Diesel sensors
 
-Diesel flow and consumption are included by default via the Vevor 8kW BLE package profile.
+Every diesel heater this package supports reports the same two sensors, whatever its driver
+calls them. Use these ids in your own config:
+
+| Id | Name in Home Assistant | Unit | What |
+| --- | --- | --- | --- |
+| `diesel_flow_rate` | Heater Diesel Flow Rate | L/h | the diesel the heater burns right now |
+| `diesel_consumption` | Diesel Consumption | L | total burned, kept over a restart |
+
+For the Vevor the driver estimates the flow from the level and the pump pulses per level;
+tune it with `diesel_flow_correction`, see
+[esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble).
+The driver's own sensors stay inside.
 
 ### How it regulates
 
 The thermostat passes its target temperature to the heater, and the heater regulates itself
-in its Temperature mode. This is the setpoint controller of
+in its Temperature mode, unless you [run it on power](#run-on-power-recommended). This is the setpoint controller of
 [heater-control](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md).
 
 ```mermaid
@@ -90,11 +119,29 @@ substitutions:
   sensor: my_room_temperature
 ```
 
-### Your own controller
+### Run on power (recommended)
 
-A power controller can take over from the heater's own regulation: it extends
-`run_heat_control` and calls `heater_set_power` with a percentage. See
-[Two kinds of controller](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md#two-kinds-of-controller).
+Out of the box the heater regulates itself. Add the power controller from heater-control and
+the heater runs on power instead: the ESP asks for a percentage from your own sensor, and
+alternates between two levels to get the power in between.
+
+```yaml
+substitutions:
+  sensor: my_room_temperature
+
+packages:
+  climate:
+    url: https://github.com/CZYK-Solutions/esphome-diesel-heater-climate
+    files: [esphome.yaml]
+  power:
+    url: https://github.com/CZYK-Solutions/heater-control
+    files: [esphome/alternating.yaml, esphome/power_controller.yaml]
+    ref: main
+```
+
+It is a simple PI controller, meant as a starting point. What it adds, how to tune it with
+`power_kp` and `power_ki`, and how to add your own steps or replace it:
+[Power controller](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md#power-controller).
 
 ## Related
 

@@ -1,0 +1,34 @@
+# Contract of this package: every diesel heater it supports reports these two
+# sensors, whatever the driver calls them. Home Assistant and your own config
+# use these ids; the driver's own sensors stay inside.
+#
+#   diesel_flow_rate    L/h, the diesel the heater burns right now
+#   diesel_consumption  L, total burned (total_increasing, survives a restart)
+#
+# The names stay the ones the driver used, so existing Home Assistant entities
+# keep their ids.
+
+sensor:
+  - id: !extend heater_diesel_flow_rate
+    internal: true
+  - id: !extend heater_diesel_consumption
+    internal: true
+
+  - platform: copy
+    id: diesel_flow_rate
+    source_id: heater_diesel_flow_rate
+    name: "Heater Diesel Flow Rate"
+    unit_of_measurement: "L/h"
+    accuracy_decimals: 3
+    icon: "mdi:pipe-valve"
+    state_class: measurement
+
+  - platform: copy
+    id: diesel_consumption
+    source_id: heater_diesel_consumption
+    name: "Diesel Consumption"
+    unit_of_measurement: "L"
+    accuracy_decimals: 2
+    icon: "mdi:fuel"
+    device_class: gas
+    state_class: total_increasing
