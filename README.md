@@ -110,10 +110,9 @@ substitutions:
 
 ### Run on power (recommended)
 
-Out of the box the heater still regulates itself on its own sensor, in whole degrees and no
-lower than 8 °C. Add the power controller from heater-control and the heater runs on power
-instead: the ESP asks for a percentage from your own sensor, and alternates between two
-levels to get the power in between.
+Out of the box the heater regulates itself. Add the power controller from heater-control and
+the heater runs on power instead: the ESP asks for a percentage from your own sensor, and
+alternates between two levels to get the power in between.
 
 ```yaml
 substitutions:
@@ -129,15 +128,8 @@ packages:
     ref: main
 ```
 
-What you get:
-
-- The heater follows your own sensor instead of its built-in one. Yours can sit where it
-  matters in the room, with finer steps and a faster response.
-- The thermostat goes below 8 °C: a frost guard at 2 °C uses less diesel than one at 8.
-- No error left over: the controller keeps adding power while the room stays below target.
-
-It is a simple PI controller, meant as a starting point. Tune it with `power_kp` and
-`power_ki`, add your own steps, or replace it; see
+It is a simple PI controller, meant as a starting point. What it adds, how to tune it with
+`power_kp` and `power_ki`, and how to add your own steps or replace it:
 [Power controller](https://github.com/CZYK-Solutions/heater-control/blob/main/esphome/README.md#power-controller).
 
 ## Related
