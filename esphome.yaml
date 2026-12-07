@@ -18,6 +18,7 @@ packages:
     ref: main
   overrides: !include common/diesel-heater-ble_overrides.yaml
   vevor: !include common/vevor.yaml
+  diesel: !include common/diesel.yaml
 
 esphome:
   name: ${name}

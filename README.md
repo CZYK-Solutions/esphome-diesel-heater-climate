@@ -75,7 +75,18 @@ A climate card to control the heater: off or heat, and the target temperature. T
 
 ### Diesel sensors
 
-Diesel flow and consumption are included by default via the Vevor 8kW BLE package profile.
+Every diesel heater this package supports reports the same two sensors, whatever its driver
+calls them. Use these ids in your own config:
+
+| Id | Name in Home Assistant | Unit | What |
+| --- | --- | --- | --- |
+| `diesel_flow_rate` | Heater Diesel Flow Rate | L/h | the diesel the heater burns right now |
+| `diesel_consumption` | Diesel Consumption | L | total burned, kept over a restart |
+
+For the Vevor the driver estimates the flow from the pump frequency; tune it with
+`diesel_flow_correction`, see
+[esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble).
+The driver's own sensors stay inside.
 
 ### How it regulates
 
