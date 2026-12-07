@@ -84,8 +84,7 @@ calls them. Use these ids in your own config:
 | `diesel_consumption` | Diesel Consumption | L | total burned, kept over a restart |
 
 For the Vevor the driver estimates the flow from the level and the pump pulses per level;
-tune it with
-`diesel_flow_correction`, see
+tune it with `diesel_flow_correction`, see
 [esphome-vevor-diesel-heater-ble](https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble).
 The driver's own sensors stay inside.
 
