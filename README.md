@@ -131,7 +131,8 @@ packages:
 
 What you get:
 
-- The heater follows your own sensor, at 0.1 °C, instead of its own slow one.
+- The heater follows your own sensor instead of its built-in one. Yours can sit where it
+  matters in the room, with finer steps and a faster response.
 - The thermostat goes below 8 °C: a frost guard at 2 °C uses less diesel than one at 8.
 - No error left over: the controller keeps adding power while the room stays below target.
 
