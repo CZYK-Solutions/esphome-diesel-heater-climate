@@ -1,0 +1,70 @@
+# Dummy driver: the default, so this package compiles on its own and you can
+# try the thermostat without a heater. It meets the contract of heater-control
+# (docs/contract.md) and does nothing: every request is only logged.
+#
+# To drive a real heater, set `driver: none` and add a driver package that
+# meets the same contract. See the README.
+
+globals:
+  # The levels in %, level 0 first. A dummy has no levels: stepless.
+  - id: heater_levels
+    type: std::vector<float>
+    restore_value: no
+    initial_value: '{0, 100}'
+
+script:
+  - id: heater_turn_on
+    then:
+      - lambda: |-
+          ESP_LOGI("dummy", "Turn on (no heater)");
+
+  - id: heater_turn_off
+    then:
+      - lambda: |-
+          ESP_LOGI("dummy", "Turn off (no heater)");
+
+  - id: heater_set_power
+    parameters:
+      percentage: int
+    then:
+      - lambda: |-
+          static int last = -1;
+          if (percentage != last) {
+            ESP_LOGI("dummy", "Power %d%% (no heater)", percentage);
+            last = percentage;
+          }
+
+  - id: heater_set_temperature
+    parameters:
+      temperature: float
+    then:
+      - lambda: |-
+          static float last = NAN;
+          if (temperature != last) {
+            ESP_LOGI("dummy", "Target %.1f °C (no heater)", temperature);
+            last = temperature;
+          }
+
+sensor:
+  # What the heater can deliver now, in %. A dummy holds nothing back.
+  - id: heater_power_available
+    platform: template
+    internal: true
+    unit_of_measurement: "%"
+    lambda: return 100.0f;
+    update_interval: 60s
+
+  # Diesel contract of this package. A dummy burns nothing.
+  - id: diesel_flow_rate
+    platform: template
+    internal: true
+    unit_of_measurement: "L/h"
+    lambda: return NAN;
+    update_interval: never
+
+  - id: diesel_consumption
+    platform: template
+    internal: true
+    unit_of_measurement: "L"
+    lambda: return NAN;
+    update_interval: never

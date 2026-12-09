@@ -22,5 +22,8 @@ jobs:
       - name: Install ESPHome CLI
         run: pip install esphome
 
-      - name: Validate ESPHome configs
+      - name: Validate with the dummy driver
         run: esphome config esphome.yaml
+
+      - name: Validate with the Vevor BLE driver
+        run: esphome config tests/vevor.yaml
