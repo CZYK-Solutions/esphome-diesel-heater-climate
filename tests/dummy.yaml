@@ -1,0 +1,7 @@
+# CI check: this package on its own, with the dummy driver.
+packages:
+  climate: !include ../esphome.yaml
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password

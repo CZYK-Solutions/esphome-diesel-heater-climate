@@ -23,7 +23,7 @@ jobs:
         run: pip install esphome
 
       - name: Validate with the dummy driver
-        run: esphome config esphome.yaml
+        run: esphome config tests/dummy.yaml
 
       - name: Validate with the Vevor BLE driver
         run: esphome config tests/vevor.yaml
