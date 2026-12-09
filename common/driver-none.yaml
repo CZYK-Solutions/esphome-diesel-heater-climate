@@ -1,0 +1,4 @@
+# No driver from this package: you bring your own, for example
+# esphome-vevor-diesel-heater-ble with its heater-control.yaml.
+# Set `driver: none` in your substitutions to pick this file.
+{}

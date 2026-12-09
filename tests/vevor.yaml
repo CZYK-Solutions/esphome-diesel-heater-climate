@@ -1,0 +1,10 @@
+# CI check: this package with the Vevor BLE driver, as a user would add it.
+substitutions:
+  driver: none
+
+packages:
+  climate: !include ../esphome.yaml
+  heater:
+    url: https://github.com/CZYK-Solutions/esphome-vevor-diesel-heater-ble
+    files: [esphome.yaml, heater-control.yaml]
+    ref: release/v0
