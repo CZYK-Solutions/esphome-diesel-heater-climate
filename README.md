@@ -121,9 +121,19 @@ substitutions:
 
 ### Run on power (recommended)
 
-Out of the box the heater regulates itself. Add the power controller from heater-control and
-the heater runs on power instead: the ESP asks for a percentage from your own sensor, and
-alternates between two levels to get the power in between.
+Out of the box the heater regulates itself, and that control is coarse. It reads its own
+sensor in whole degrees, picks its level from how far that sensor is below target, and
+switches off at the target instead of turning down, to ignite again 2 °C lower. When level 1
+is more than the room needs, it ignites again and again, each time running the glow plug and
+the fuel pump at its highest rate. When level 1 is not enough, it warms up slowly and stays
+below the target.
+
+Add the power controller from heater-control and the heater runs on power instead: the ESP
+asks for a percentage from your own sensor, and alternates between two levels to get the
+power in between. It reaches the target quickly and holds it. When even level 1 is too much
+it still has to stop now and then, but it stays on level 1 longer, so it ignites less often.
+The story behind it:
+[What a Vevor 8 kW diesel heater taught me about writing a heating algorithm](https://solutions.czyk.nl/articles/vevor-8kw-diesel-heater-algorithm/).
 
 ```yaml
 substitutions:
